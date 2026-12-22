@@ -18,7 +18,7 @@ RUN wget -q https://www.mathworks.com/mpm/glnxa64/mpm -O /tmp/mpm \
     && GOGC=${MPM_GOGC} HOME=/home/matlab /tmp/mpm install --release="${MATLAB_RELEASE}" \
        --destination="/opt/matlab/${MATLAB_RELEASE}" --products=Curve_Fitting_Toolbox \
     && rm -f /tmp/mpm /tmp/mathworks_root.log
-FROM quay.io/jupyter/julia-notebook:julia-1.13.4@sha256:08901f5152126ed3ce860e48301a0b887f9ebf27621644d46661c4596a0804f6
+FROM quay.io/jupyter/julia-notebook:julia-1.13.5@sha256:523742225fb3da595ca6ff273d0111269f97127a1431c8340ddff83905e0fae7
 ARG MATLAB_IMAGE
 ARG MATLAB_RELEASE
 ARG TARGETARCH
