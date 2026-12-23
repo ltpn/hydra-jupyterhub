@@ -11,6 +11,9 @@ end
 for name in ("Project.toml", "LocalPreferences.toml")
     cp(joinpath(@__DIR__, name), joinpath(environment, name); force=true)
 end
+ENV["JUPYTER"] = joinpath(ENV["CONDA_DIR"], "bin", "jupyter")
+ENV["JUPYTER_DATA_DIR"] = joinpath(ENV["CONDA_DIR"], "share", "jupyter")
+ENV["IJULIA_NODEFAULTKERNEL"] = "1"
 Pkg.activate(environment)
 Pkg.Registry.update()
 Pkg.resolve()
@@ -18,9 +21,6 @@ Pkg.instantiate()
 Pkg.precompile(; strict=true)
 
 # Rebuild/register against the resolved IJulia, keeping specs outside PVC homes.
-ENV["JUPYTER"] = joinpath(ENV["CONDA_DIR"], "bin", "jupyter")
-ENV["JUPYTER_DATA_DIR"] = joinpath(ENV["CONDA_DIR"], "share", "jupyter")
-ENV["IJULIA_NODEFAULTKERNEL"] = "1"
 Pkg.build("IJulia")
 using IJulia
 # Replace inherited system Julia specs with one stable entry. User-home specs
